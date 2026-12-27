@@ -135,17 +135,49 @@ In Java, when a method is declared final, child classes are not allowed to overr
 3. Run using: java NotificationTest
 
 ## Program Output
-Paste your actual program output here.
+===== ALL NOTIFICATIONS =====
+
+Channel: SMS
+Recipient: 0241234567
+Message: Your examination timetable is...
+Cost: GHS 0.05
+----------------------
+
+Channel: Email
+Recipient: student@gmail.com
+Message: Your assignment submission dea...
+Cost: GHS 0.0
+----------------------
+
+Channel: Push Notification
+Recipient: tok_1234567890
+Message: You have received a new facult...
+Cost: GHS 0.0
+----------------------
+
+Failed: Invalid recipient - 12345
+----------------------
+
+Channel: SMS
+Recipient: 0551234567
+Message: Dear student, please be informe...
+Cost: GHS 0.1
+----------------------
+
+Total Notification Cost: GHS 0.15
+
+===== SCHEDULED NOTIFICATIONS =====
+
+SMS scheduled for 2026-12-28 09:00
+Email scheduled for 2026-12-28 09:00
+SMS scheduled for 2026-12-28 09:00
 
 ## Explanation
-Paste the compiler error when trying to create
-a Notification object directly and explain why
-Notification is an abstract class while
-Schedulable is an interface.
+The compiler shows an error because Notification is an abstract class, and abstract classes cannot be instantiated directly. Its abstract methods must first be implemented by its subclasses.
+Notification is an abstract class because it provides common properties and methods for all notification types. `Schedulable` is an interface because it defines the ability to schedule notifications. SMS and Email can be scheduled, but Push cannot.
+In simple terms, an abstract class provides a common structure, while an interface defines what a class can do.
 
 ---
 
 # AI Assistance Declaration
-
-State whether you used any AI tools and explain
-how you used them.
+I used my vscode Ai to help me solve my errors after typing with debugging my program along coding 
