@@ -27,12 +27,12 @@ PIN Change: true
 Invalid Phone Number Caught: Invalid phone number
 
 Final Wallet Details:
-Emmanuella Bonsu (024****567): GHS 1500.00 
+Emmanuella Bonsu (024****567): GHS 1500.00   
+kojo Owusu (055****543): GHS 1500.00
+---
 
 ## Explanation
-
-
----
+The class does not have a setBalance() method because we do not want people to change the wallet balance anyhow. The balance should only change when someone makes a successful deposit, withdrawal or transfer. This helps to prevent people from adding money to their wallets without actually depositing it.The class also does not have a getPin() method because the PIN is private and should not be seen by other people. If a getPin() method were provided, someone could easily access the wallet owner's PIN, which could cause security problems. If the balance were public, anyone could change it directly without following the proper wallet procedures. For example, someone could increase their balance without depositing money or reduce it without making a withdrawal. This could also cause problems with the transaction count and daily withdrawal limit. Therefore, making the balance and PIN private helps to protect the wallet and makes sure that all transactions follow the correct rules.
 
 # Question 2: Inheritance
 
@@ -42,17 +42,30 @@ Emmanuella Bonsu (024****567): GHS 1500.00
 3. Run using: java VehicleTest
 
 ## Program Output
-Paste your actual program output here.
+Reg: GR-1234-24 | Capacity: 15 | Route: Madina - Accra
+Fare for 20 km: GH?21.00
+-----------------------------
+Reg: GT-5678-24 | Capacity: 4 | A/C: Yes
+Fare for 20 km: GH?48.00
+-----------------------------
+Reg: AS-2345-24 | Capacity: 50 | Company: VIP Jeoun
+Fare for 20 km: GH?50.00
+-----------------------------
+Reg: GT-9876-24 | Capacity: 40 | Company: STC | Wi-Fi: Yes
+Fare for 20 km: GH?90.00
+----------------------------- 
 
 ## Class Hierarchy
-Add your class hierarchy diagram here.
+                  Vehicle
+                     |
+          +----------+----------+
+          |          |          |
+        Trotro      Taxi    IntercityBus
+                                |
+                              VipBus
 
 ## Explanation
-Paste the compiler error when trying to
-override getRegistrationNumber() in Taxi
-and explain why it happens.
-
----
+The getRegistrationNumber() method in the Vehicle class is declared as final. In Java, when a method is declared as final, it cannot be overridden by any subclass. Since Taxi inherits from Vehicle, it can use the getRegistrationNumber() method, but it cannot change or provide a new implementation of it. Therefore, when we try to override the method in the Taxi class, the compiler produces an error because the method is final.
 
 # Question 3: Polymorphism
 
@@ -62,13 +75,56 @@ and explain why it happens.
 3. Run using: java PayrollTest
 
 ## Program Output
-Paste your actual program output here.
+===== STAFF PAYROLL =====
+
+Staff ID: ST001
+Name: John
+Role: Salaried
+Pay: GHS 5000.0
+----------------------
+
+Staff ID: ST002
+Name: Peter
+Role: Hourly
+Pay: GHS 5700.0
+----------------------
+
+Staff ID: ST003
+Name: Mary
+Role: Commission
+Pay: GHS 2500.0
+----------------------
+
+Staff ID: ST004
+Name: David
+Role: Intern
+Pay: GHS 1200.0
+----------------------
+
+Total Payroll: GHS 14400.0
+
+===== BONUS CALCULATION =====
+
+10% Bonus for John: GHS 500.0
+15% Bonus for John: GHS 750.0
+
+===== EMPLOYEE DESCRIPTIONS =====
+
+John receives a fixed monthly salary.
+Peter worked 180.0 hours.
+Mary made sales worth GHS 10000.0
+David receives a fixed amount of GHS 1200.
 
 ## Explanation
-Explain compile-time and run-time polymorphism
-and why each employee prints the correct role
-even though the array type is Employee[].
-
+                  Vehicle
+                     |
+        +------------+------------+
+        |            |            |
+      Trotro        Taxi      IntercityBus
+                                  |
+                                VIPBus
+    The error occurs because the getRegistrationNumber() method in the parent class Vehicle was declared using the keyword final.
+In Java, when a method is declared final, child classes are not allowed to override or change that method.Therefore, the Taxi class cannot provide its own implementation of getRegistrationNumber().The final keyword protects the registration number method from being overridden by subclasses.
 ---
 
 # Question 4: Abstraction

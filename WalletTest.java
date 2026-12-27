@@ -21,7 +21,7 @@ public static void main(String[] args) {
     System.out.println("PIN Change: " + wallet1.changePin("1234", "4321"));
 
     try {
-        MoMoWallet wallet3 = new MoMoWallet("Peter Mensah", "1234567890", "1111");
+        new MoMoWallet("Peter Mensah", "1234567890", "1111");
     } catch (IllegalArgumentException e) {
         System.out.println("Invalid Phone Number Caught: " + e.getMessage());
     }
