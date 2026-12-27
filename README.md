@@ -30,9 +30,7 @@ Final Wallet Details:
 Emmanuella Bonsu (024****567): GHS 1500.00 
 
 ## Explanation
-Explain why the class has no setBalance()
-and no getPin(), and what could go wrong
-if balance were public.
+
 
 ---
 
